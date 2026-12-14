@@ -1,0 +1,165 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the two seed primes $q_1=3$ and $q_2=5$, so $m=2$.",
+      "id": "en-seed",
+      "lean_fragment": "q 0 = 3 ∧ q 1 = 5 ∧ UlamStrictPrimeExtension 2 q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "固定两个起始素数 $q_1=3$、$q_2=5$，即 $m=2$。",
+      "id": "zh-seed",
+      "lean_fragment": "q 0 = 3 ∧ q 1 = 5 ∧ UlamStrictPrimeExtension 2 q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge m$, append the least prime of the form $q_n+q_i-1$ with $1\\le i<n$ as $q_{n+1}$.",
+      "id": "en-recurrence",
+      "lean_fragment": "def UlamStrictNextPrime (q : ℕ → ℕ) (t r : ℕ) : Prop :=\n  Nat.Prime r ∧ q (t - 1) < r ∧\n    ∃ i : ℕ, i < t - 1 ∧ r = q (t - 1) + q i - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个 $n\\ge m$，取形如 $q_n+q_i-1$ 且满足 $1\\le i<n$ 的最小素数作为 $q_{n+1}$。",
+      "id": "zh-recurrence",
+      "lean_fragment": "def UlamStrictNextPrime (q : ℕ → ℕ) (t r : ℕ) : Prop :=\n  Nat.Prime r ∧ q (t - 1) < r ∧\n    ∃ i : ℕ, i < t - 1 ∧ r = q (t - 1) + q i - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If there is no such prime, the process stops.",
+      "id": "en-stop",
+      "lean_fragment": "(∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若不存在这样的素数，过程便停止。",
+      "id": "zh-stop",
+      "lean_fragment": "(∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the resulting sequence infinite?",
+      "id": "en-infinite",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ q : ℕ → ℕ, q 0 = 3 ∧ q 1 = 5 ∧ UlamStrictPrimeExtension 2 q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "所得序列是否无穷？",
+      "id": "zh-infinite",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ q : ℕ → ℕ, q 0 = 3 ∧ q 1 = 5 ∧ UlamStrictPrimeExtension 2 q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first two terms are fixed in the order $3,5$.",
+      "id": "en-seed-order",
+      "lean_fragment": "q 0 = 3 ∧ q 1 = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "前两项按 $3,5$ 的顺序固定。",
+      "id": "zh-seed-order",
+      "lean_fragment": "q 0 = 3 ∧ q 1 = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The scan prints $q_{k+1}$ and $n>m$.",
+      "id": "en-printed-indices",
+      "lean_fragment": "(∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "原书印成 $q_{k+1}$ 和 $n>m$。",
+      "id": "zh-printed-indices",
+      "lean_fragment": "(∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "We use $q_{n+1}$ and start at $n=m$, as in the book’s example where $3,5$ immediately gives $7$.",
+      "id": "en-first-step",
+      "lean_fragment": "(∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "这里写成 $q_{n+1}$，从 $n=m$ 开始，与书中 $3,5$ 立即得到 $7$ 的例子一致。",
+      "id": "zh-first-step",
+      "lean_fragment": "(∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $i$ excludes the current last term.",
+      "id": "en-strict-index",
+      "lean_fragment": "∃ i : ℕ, i < t - 1 ∧ r = q (t - 1) + q i - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "下标 $i$ 严格小于末项下标。",
+      "id": "zh-strict-index",
+      "lean_fragment": "∃ i : ℕ, i < t - 1 ∧ r = q (t - 1) + q i - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78475083d69c68d519e0dcb3cc19cb04e8b7c653",
+  "reading": {
+    "en": {
+      "contribution": "The bilingual statement fixes the strict earlier-index rule and records the indexing correction supported by the printed example. The Lean target expresses infinite continuation as a total sequence that chooses the least eligible prime at every step.",
+      "credit": "Stanisław Ulam posed the question. Paul Erdős and Ronald L. Graham record it in their 1980 monograph, § 9, printed p. 94. https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=90",
+      "motivation": "Ulam asked whether the greedy prime sequence with the specific seeds 3 and 5 continues forever. The example gives the initial terms and asks for their infinite continuation.",
+      "statement": "Use the two seed primes $q_1=3$ and $q_2=5$, so $m=2$. For every $n\\ge m$, append the least prime of the form $q_n+q_i-1$ with $1\\le i<n$ as $q_{n+1}$. If there is no such prime, the process stops.\n\nIs the resulting sequence infinite?",
+      "title": "Infinitude of the Ulam greedy prime sequence starting with 3 and 5"
+    },
+    "zh": {
+      "contribution": "中英稿依据原书示例说明首步下标，保留严格的较早项限制。Lean 以全函数形式要求每一步均取到满足条件的最小素数。",
+      "credit": "题由 Stanisław Ulam 提出，见 Paul Erdős 与 Ronald L. Graham 1980 年专著第 9 节印本第 94 页。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=90",
+      "motivation": "乌拉姆列出以 3 和 5 开始的若干项，并在段末另问，这个确定的贪心素数序列能否一直延续。",
+      "statement": "固定两个起始素数 $q_1=3$、$q_2=5$，即 $m=2$。对每个 $n\\ge m$，取形如 $q_n+q_i-1$ 且满足 $1\\le i<n$ 的最小素数作为 $q_{n+1}$。若不存在这样的素数，过程便停止。\n\n所得序列是否无穷？",
+      "title": "以 3 和 5 为种子的乌拉姆贪心素数序列的无穷性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-141425-BD6C-InfiniteUlamGreedyPrimeSequenceFromThreeAndFive",
+  "review_scope": {
+    "boundary_cases": "空种子被 0<m 排除，单项种子在首步无较早项。3、5 首步给 7。3、7 严格规则无解，宽规则允许 13。",
+    "correspondence": {
+      "conclusion": "存在定义在全部自然数上的 q，具有这组种子并且每步递推都产生最小合格素数。其否定回答该确定序列无法无限延续。",
+      "correspondence": "令 Lean 的 q(j) 对应题面的 q_{j+1}。一基的新项 q_{n+1} 对应零基 q(t)，其中 t=n；一基 1≤i<n 换成零基 j<t−1。固定种子首步 t=2。",
+      "definitions": "UlamStrictNextPrime 定义严格下标、素性及候选表达式。UlamStrictPrimeExtension 定义非空递增素数前缀及每一新项的最小性。",
+      "hypotheses": "固定一基种子 q₁=3、q₂=5 和长度 m=2。Lean 以 q 0、q 1 和 UlamStrictPrimeExtension 2 表示这三项。",
+      "reviewer": "site-review-3VJzfuF8GjfRq56KHCJFEnA_hbwaSteCFCxbqEneg_w",
+      "scope": "覆盖原书独立的 3、5 固定种子问。相邻的一般种子存在问另有 m 和种子选择，原书另一个三素数求和问题也有不同规则。",
+      "source_statement": "印本第 94 页第二道乌拉姆题段末 “What about Q = {3, 5}?”，连同该段的递推规则和首步示例。"
+    },
+    "dependencies": "冻结 Lean 仅导入 Mathlib，直接使用 Nat.Prime、自然数算术和 IsLeast。出处以印本为准，索引、上游 Lean 和 OEIS 用于对照。",
+    "domains": "m、索引及候选值取自然数。种子为非空有限严格递增的素数前缀。全函数各后续项由集合成员条件保证素性。",
+    "nonvacuity": "末项后继集合为空时，IsLeast 所含的成员资格为假，可阻断全函数见证。每一步的最小值至多一个，故此定义精确对应能否无限延续。",
+    "preparer": "site-publication-78475083d69c68d519e0dcb3cc19cb04e8b7c653",
+    "reviewer": "site-review-3VJzfuF8GjfRq56KHCJFEnA_hbwaSteCFCxbqEneg_w",
+    "source_sha256": "a4bb1ce67ac5f24dcf8ec50722acb76828b30212801a1777858605b8bc6abe4a",
+    "target_digest": "e8b3f4404e03942ed6aca0963d3237d91152a2ac92b0ab35416e6da64cc63de8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stanisław Ulam"
+    ],
+    "locator": "§ 9, Miscellaneous Problems, printed p. 94 (PDF p. 90), second problem attributed to Ulam, paragraph beginning “Starting with a set of primes”, final question about starting with three and five. 第 9 节「杂项问题」，印本第 94 页（PDF 第 90 页），归于乌拉姆的第二题，以 “Starting with a set of primes” 开头的一段，段末关于以 3 和 5 为种子的问句。",
+    "path": "README.md",
+    "prior_credit": "Stanisław Ulam posed both questions, as credited by Paul Erdős and Ronald L. Graham in their 1980 monograph. 出处为 Paul Erdős 与 Ronald L. Graham 1980 年专著，书中将两问归于 Stanisław Ulam。",
+    "revision": "78475083d69c68d519e0dcb3cc19cb04e8b7c653",
+    "sha256": "a4bb1ce67ac5f24dcf8ec50722acb76828b30212801a1777858605b8bc6abe4a"
+  },
+  "source_digest": "a4bb1ce67ac5f24dcf8ec50722acb76828b30212801a1777858605b8bc6abe4a",
+  "sources": {
+    "README.md": {
+      "sha256": "a4bb1ce67ac5f24dcf8ec50722acb76828b30212801a1777858605b8bc6abe4a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Ulam's rule from Erdős–Graham, § 9, p. 94. Indices start at zero. -/\ndef UlamStrictNextPrime (q : ℕ → ℕ) (t r : ℕ) : Prop :=\n  Nat.Prime r ∧ q (t - 1) < r ∧\n    ∃ i : ℕ, i < t - 1 ∧ r = q (t - 1) + q i - 1\n\n/-- A total extension of the increasing prime seed in positions 0 through m - 1. -/\ndef UlamStrictPrimeExtension (m : ℕ) (q : ℕ → ℕ) : Prop :=\n  0 < m ∧\n    (∀ i : ℕ, i < m → Nat.Prime (q i)) ∧\n    (∀ i j : ℕ, i < j → j < m → q i < q j) ∧\n    (∀ t : ℕ, m ≤ t → IsLeast {r : ℕ | UlamStrictNextPrime q t r} (q t))\n\ndef wishpool_target_prop : Prop :=\n  ∃ q : ℕ → ℕ, q 0 = 3 ∧ q 1 = 5 ∧ UlamStrictPrimeExtension 2 q\n",
+    "state": "preparing",
+    "target_digest": "e8b3f4404e03942ed6aca0963d3237d91152a2ac92b0ab35416e6da64cc63de8"
+  },
+  "target_id": "proposition"
+}
