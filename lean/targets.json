@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-141425-BD6C-InfiniteUlamGreedyPrimeSequenceFromThreeAndFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e8b3f4404e03942ed6aca0963d3237d91152a2ac92b0ab35416e6da64cc63de8",
+      "source": {
+        "revision": "2372c1972491b07a801843cd869bc779fd51004a",
+        "path": "README.md",
+        "sha256": "8972d0a83443300998d5acdaedd5c64f5de044b13b1d33de156ba6e46339e4ca",
+        "authors": [
+          "Stanisław Ulam"
+        ],
+        "locator": "§ 9, Miscellaneous Problems, printed p. 94 (PDF p. 90), second problem attributed to Ulam, paragraph beginning “Starting with a set of primes”, final question about starting with three and five. 第 9 节「杂项问题」，印本第 94 页（PDF 第 90 页），归于乌拉姆的第二题，以 “Starting with a set of primes” 开头的一段，段末关于以 3 和 5 为种子的问句。",
+        "prior_credit": "Stanisław Ulam posed both questions, as credited by Paul Erdős and Ronald L. Graham in their 1980 monograph. 出处为 Paul Erdős 与 Ronald L. Graham 1980 年专著，书中将两问归于 Stanisław Ulam。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Use the two seed primes $q_1=3$ and $q_2=5$, so $m=2$. For every $n\\ge m$, append the least prime of the form $q_n+q_i-1$ with $1\\le i<n$ as $q_{n+1}$. If there is no such prime, the process stops.\n\nIs the resulting sequence infinite?",
+          "title": "Infinitude of the Ulam greedy prime sequence starting with 3 and 5",
+          "value": "Fixing the two seed primes makes a proof or disproof answer Ulam’s explicit test case. The least-prime and index conditions specify exactly which sequence is under study."
+        },
+        "zh": {
+          "statement": "固定两个起始素数 $q_1=3$、$q_2=5$，即 $m=2$。对每个 $n\\ge m$，取形如 $q_n+q_i-1$ 且满足 $1\\le i<n$ 的最小素数作为 $q_{n+1}$。若不存在这样的素数，过程便停止。\n\n所得序列是否无穷？",
+          "title": "以 3 和 5 为种子的乌拉姆贪心素数序列的无穷性",
+          "value": "固定两个起始素数，证明或否证即可直接回答乌拉姆明确提出的这个子问。最小素数条件和下标范围给出唯一的递推规则。"
+        }
+      }
+    }
+  }
 }
