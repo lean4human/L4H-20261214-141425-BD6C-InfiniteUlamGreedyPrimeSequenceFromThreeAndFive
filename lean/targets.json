@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "e8b3f4404e03942ed6aca0963d3237d91152a2ac92b0ab35416e6da64cc63de8",
       "source": {
-        "revision": "2372c1972491b07a801843cd869bc779fd51004a",
+        "revision": "78475083d69c68d519e0dcb3cc19cb04e8b7c653",
         "path": "README.md",
-        "sha256": "8972d0a83443300998d5acdaedd5c64f5de044b13b1d33de156ba6e46339e4ca",
+        "sha256": "a4bb1ce67ac5f24dcf8ec50722acb76828b30212801a1777858605b8bc6abe4a",
         "authors": [
           "Stanisław Ulam"
         ],
