@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e8b3f4404e03942ed6aca0963d3237d91152a2ac92b0ab35416e6da64cc63de8",
-      "source": {
-        "revision": "78475083d69c68d519e0dcb3cc19cb04e8b7c653",
-        "path": "README.md",
-        "sha256": "a4bb1ce67ac5f24dcf8ec50722acb76828b30212801a1777858605b8bc6abe4a",
-        "authors": [
-          "Stanisław Ulam"
-        ],
-        "locator": "§ 9, Miscellaneous Problems, printed p. 94 (PDF p. 90), second problem attributed to Ulam, paragraph beginning “Starting with a set of primes”, final question about starting with three and five. 第 9 节「杂项问题」，印本第 94 页（PDF 第 90 页），归于乌拉姆的第二题，以 “Starting with a set of primes” 开头的一段，段末关于以 3 和 5 为种子的问句。",
-        "prior_credit": "Stanisław Ulam posed both questions, as credited by Paul Erdős and Ronald L. Graham in their 1980 monograph. 出处为 Paul Erdős 与 Ronald L. Graham 1980 年专著，书中将两问归于 Stanisław Ulam。"
-      },
       "reading": {
         "en": {
           "statement": "Use the two seed primes $q_1=3$ and $q_2=5$, so $m=2$. For every $n\\ge m$, append the least prime of the form $q_n+q_i-1$ with $1\\le i<n$ as $q_{n+1}$. If there is no such prime, the process stops.\n\nIs the resulting sequence infinite?",
@@ -35,7 +23,43 @@
           "title": "以 3 和 5 为种子的乌拉姆贪心素数序列的无穷性",
           "value": "固定两个起始素数，证明或否证即可直接回答乌拉姆明确提出的这个子问。最小素数条件和下标范围给出唯一的递推规则。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空种子被 0<m 排除，单项种子在首步无较早项。3、5 首步给 7。3、7 严格规则无解，宽规则允许 13。",
+        "correspondence": {
+          "conclusion": "存在定义在全部自然数上的 q，具有这组种子并且每步递推都产生最小合格素数。其否定回答该确定序列无法无限延续。",
+          "correspondence": "令 Lean 的 q(j) 对应题面的 q_{j+1}。一基的新项 q_{n+1} 对应零基 q(t)，其中 t=n；一基 1≤i<n 换成零基 j<t−1。固定种子首步 t=2。",
+          "definitions": "UlamStrictNextPrime 定义严格下标、素性及候选表达式。UlamStrictPrimeExtension 定义非空递增素数前缀及每一新项的最小性。",
+          "hypotheses": "固定一基种子 q₁=3、q₂=5 和长度 m=2。Lean 以 q 0、q 1 和 UlamStrictPrimeExtension 2 表示这三项。",
+          "reviewer": "site-review-3VJzfuF8GjfRq56KHCJFEnA_hbwaSteCFCxbqEneg_w",
+          "scope": "覆盖原书独立的 3、5 固定种子问。相邻的一般种子存在问另有 m 和种子选择，原书另一个三素数求和问题也有不同规则。",
+          "source_statement": "印本第 94 页第二道乌拉姆题段末 “What about Q = {3, 5}?”，连同该段的递推规则和首步示例。"
+        },
+        "dependencies": "冻结 Lean 仅导入 Mathlib，直接使用 Nat.Prime、自然数算术和 IsLeast。出处以印本为准，索引、上游 Lean 和 OEIS 用于对照。",
+        "domains": "m、索引及候选值取自然数。种子为非空有限严格递增的素数前缀。全函数各后续项由集合成员条件保证素性。",
+        "evidence": {
+          "audit_sha256": "26472542f22a69312c8413ed6bb2ffe71f4383c078eff2d263bf447d645c8a56",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d467e388f5f70e3120e5c4d31a95ba40a888a4e1a6d07c62a48e2d0996fad82"
+        },
+        "nonvacuity": "末项后继集合为空时，IsLeast 所含的成员资格为假，可阻断全函数见证。每一步的最小值至多一个，故此定义精确对应能否无限延续。",
+        "preparer": "site-publication-78475083d69c68d519e0dcb3cc19cb04e8b7c653",
+        "reviewer": "site-review-3VJzfuF8GjfRq56KHCJFEnA_hbwaSteCFCxbqEneg_w",
+        "source_sha256": "a4bb1ce67ac5f24dcf8ec50722acb76828b30212801a1777858605b8bc6abe4a",
+        "target_digest": "e8b3f4404e03942ed6aca0963d3237d91152a2ac92b0ab35416e6da64cc63de8"
+      },
+      "source": {
+        "authors": [
+          "Stanisław Ulam"
+        ],
+        "locator": "§ 9, Miscellaneous Problems, printed p. 94 (PDF p. 90), second problem attributed to Ulam, paragraph beginning “Starting with a set of primes”, final question about starting with three and five. 第 9 节「杂项问题」，印本第 94 页（PDF 第 90 页），归于乌拉姆的第二题，以 “Starting with a set of primes” 开头的一段，段末关于以 3 和 5 为种子的问句。",
+        "path": "README.md",
+        "prior_credit": "Stanisław Ulam posed both questions, as credited by Paul Erdős and Ronald L. Graham in their 1980 monograph. 出处为 Paul Erdős 与 Ronald L. Graham 1980 年专著，书中将两问归于 Stanisław Ulam。",
+        "revision": "78475083d69c68d519e0dcb3cc19cb04e8b7c653",
+        "sha256": "a4bb1ce67ac5f24dcf8ec50722acb76828b30212801a1777858605b8bc6abe4a"
+      },
+      "state": "ready",
+      "target_digest": "e8b3f4404e03942ed6aca0963d3237d91152a2ac92b0ab35416e6da64cc63de8"
     }
   }
 }
